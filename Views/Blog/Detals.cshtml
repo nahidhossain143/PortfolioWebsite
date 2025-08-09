@@ -1,0 +1,44 @@
+﻿@model BlogPost
+@{
+    ViewData["Title"] = Model.Title;
+    var comments = ViewBag.Comments as List<Comment> ?? new();
+}
+<h2>@Model.Title</h2>
+<div>
+    @Html.Raw(ViewBag.PostHtml ?? Markdig.Markdown.ToHtml(Model.Markdown))
+</div>
+
+<hr />
+<h4>Comments</h4>
+@if (comments.Any())
+{
+    foreach (var c in comments.OrderByDescending(x => x.PostedAt))
+    {
+        <div class="border p-2 mb-2">
+            <strong>@c.Name</strong> <small class="text-muted">@c.PostedAt.ToLocalTime()</small>
+            <p>@c.Message</p>
+        </div>
+    }
+}
+else
+{
+    <p>No comments yet.</p>
+}
+
+<h5>Add a comment</h5>
+<form method="post" asp-action="AddComment">
+    <input type="hidden" name="postId" value="@Model.Id" />
+    <div class="mb-2">
+        <label>Name</label>
+        <input class="form-control" name="Name" required maxlength="100" />
+    </div>
+    <div class="mb-2">
+        <label>Email</label>
+        <input class="form-control" name="Email" type="email" required />
+    </div>
+    <div class="mb-2">
+        <label>Message</label>
+        <textarea class="form-control" name="Message" required maxlength="1000"></textarea>
+    </div>
+    <button class="btn btn-primary">Submit Comment</button>
+</form>

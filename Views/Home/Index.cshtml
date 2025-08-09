@@ -1,0 +1,27 @@
+﻿@model List<PortfolioWebsite.Models.Project>
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h2>About Me</h2>
+        <div>
+            @Html.Raw(ViewBag.ReadmeHtml ?? "<p>No README found on your GitHub profile repository.</p>")
+        </div>
+    </div>
+    <div class="col-md-4">
+        <h3>Top Projects</h3>
+        @foreach (var p in Model)
+        {
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5>@p.Name</h5>
+                    <p>@p.Description</p>
+                    <a class="btn btn-sm btn-primary" href="@p.HtmlUrl" target="_blank">View on GitHub</a>
+                </div>
+            </div>
+        }
+        <a href="/Projects" class="btn btn-outline-secondary">View All Projects</a>
+    </div>
+</div>

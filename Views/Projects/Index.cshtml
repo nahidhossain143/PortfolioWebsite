@@ -1,0 +1,23 @@
+﻿@model List<PortfolioWebsite.Models.Project>
+@{
+    ViewData["Title"] = "Projects";
+}
+
+<h2>Project Gallery</h2>
+<div class="row">
+    @foreach (var p in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="@(!string.IsNullOrEmpty(p.ImageUrl) ? p.ImageUrl : Url.Content("~/images/placeholder.png"))" class="card-img-top" alt="@p.Name" onerror="this.src='@Url.Content("~/images/placeholder.png")'">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">@p.Name</h5>
+                    <p class="card-text">@p.Description</p>
+                    <div class="mt-auto">
+                        <a class="btn btn-primary" href="@p.HtmlUrl" target="_blank">Open Repo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

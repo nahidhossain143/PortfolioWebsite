@@ -1,0 +1,33 @@
+﻿@model PortfolioWebsite.Models.ContactMessage
+
+@{
+    ViewData["Title"] = "Contact";
+}
+<h2>Contact</h2>
+@if (TempData["ContactError"] != null)
+{
+    <div class="alert alert-danger">@TempData["ContactError"]</div>
+}
+<form method="post" asp-action="Submit">
+    <div class="mb-2">
+        <label>Name</label>
+        <input class="form-control" asp-for="Name" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-2">
+        <label>Email</label>
+        <input class="form-control" asp-for="Email" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="mb-2">
+        <label>Message</label>
+        <textarea class="form-control" asp-for="Message"></textarea>
+        <span asp-validation-for="Message" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary">Send</button>
+</form>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+}
